@@ -278,12 +278,10 @@ class DeadlineScheduler:
             self._total_runs += 1
             if task.deadline_ns > 0 and elapsed_ns > task.deadline_ns:
                 self._deadline_misses += 1
-            if elapsed_ns > self._max_latency_ns:
-                self._max_latency_ns = elapsed_ns
+            self._max_latency_ns = max(self._max_latency_ns, elapsed_ns)
             if task.last_latency_ns > 0:
                 jitter = abs(elapsed_ns - task.last_latency_ns)
-                if jitter > self._max_jitter_ns:
-                    self._max_jitter_ns = jitter
+                self._max_jitter_ns = max(self._max_jitter_ns, jitter)
             task.last_latency_ns = elapsed_ns
         return outputs
 
